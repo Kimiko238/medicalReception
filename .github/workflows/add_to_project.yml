@@ -1,7 +1,7 @@
 name: Add issue to project
 on:
   issues:
-    types: [ opened ]
+    types: [ opened, labeled ]
 
 jobs:
   add_issue_to_project:
