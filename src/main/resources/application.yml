@@ -15,10 +15,10 @@ spring:
   application:
     name: medicalReception
   datasource:
-    driver-class-name:
-    url: jdbc:postgresql://postgres:5432/
-    username: root
-    password: pass
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: ${SPRING_DATASOURCE_URL=jdbc:oracle:thin:@oracle:1521/XE}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
 
 mybatis:
   configuration:

@@ -1,0 +1,23 @@
+name: Add issue to project
+on:
+  issues:
+    types: [ opened ]
+
+jobs:
+  add_issue_to_project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add new issue to GitHub Project Kusaka
+        if: contains(github.event.issue.labels.*.name, 'kusaka')
+        uses: actions/add-to-project@v0.4.1
+        with:
+          project-url: https://github.com/users/Kimiko238/projects/2
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+
+      - name: Add new issue to GitHub Project yh
+        if: contains(github.event.issue.labels.*.name, 'yh')
+        uses: actions/add-to-project@v0.4.1
+        with:
+          project-url: https://github.com/users/Kimiko238/projects/2
+          github-token: ${{ secrets.GITHUB_TOKEN }}
